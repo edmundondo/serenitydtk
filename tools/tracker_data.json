@@ -1,7 +1,7 @@
 {
   "tracker": {
     "title": "Serenity Drug Kits Tracker",
-    "version": "2.0",
+    "version": "2.1",
     "synced": "12/16/26",
     "source_note": "WhatsApp exports taken 12/16/26: Serenity (last message 10/13), 2026 Botswana Team (last message 11/11), SCREENING ALLIANCE (last message 12/11)",
     "repo": "edmundondo/serenitydtk"
@@ -328,7 +328,7 @@
       "priority": "high",
       "caution": true,
       "cautionText": "Directors were temporarily removed from the company to get the CBZ account opened and must now be re-added. The $120 for the two director-change filings (CR6) was paid 12/11 by Western Union to an individual rather than to Clessy Tax's business account, with no invoice in the chat. Get a receipt, copies of both filings and the current list of directors, and confirm who can sign on the account.",
-      "whatsappLink": null,
+      "whatsappLink": "https://chat.whatsapp.com/IQXWLQ4f5xXAUDbjYCZhwv?mode=gi_t",
       "notes": [
         {
           "author": "Claude · HQ review",
@@ -629,7 +629,7 @@
       [
         "pass",
         "Invite links checked live",
-        "Both existing links opened live on 12/16 and show the right group names (Serenity, 2026 Botswana Team). SCREENING ALLIANCE has no invite link yet."
+        "All three links opened live on 12/16 and show the right group names (Serenity, 2026 Botswana Team, SCREENING ALLIANCE)."
       ],
       [
         "pass",
@@ -659,7 +659,7 @@
     ],
     "audit_note": [
       "Audit note",
-      "Checked: all three exports read end to end; repo cloned fresh and matched to these chats; both invite links opened live; dashboard, Excel and summary built from one data file and compared task by task; Excel recalculated in LibreOffice; page loaded at phone and desktop sizes with no console errors; Listen bar tested with Alt+L and Esc.",
+      "Checked: all three exports read end to end; repo cloned fresh and matched to these chats; all three invite links opened live; dashboard, Excel and summary built from one data file and compared task by task; Excel recalculated in LibreOffice; page loaded at phone and desktop sizes with no console errors; Listen bar tested with Alt+L and Esc.",
       "Fixed: version now set in one place; caution banners say what the pattern is; confidence and evidence on every task; build scripts committed to tools/; private emails and phone numbers kept out of the public files.",
       "Held back: none of the 14 new attachments were added to the public repo (3 ID documents, 6 passport-style photos, 2 parcel photos showing a phone number, a contact card, a third party's company certificate, a social-media image).",
       "Not sure of: whether the Serenity call, the Botswana kit collection, the tax clearance renewal or the director reappointment happened off the group; what Bissau's 11/11 message was for.",

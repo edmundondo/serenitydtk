@@ -1,6 +1,6 @@
 # Serenity Drug Kits Tracker — Group Summaries
 
-*v2.0 · synced 12/16/26 from WhatsApp exports taken that morning. Companion files: `index.html` (interactive dashboard), `Serenity_Drug_Kits_Tracker.xlsx` (spreadsheet tracker), `Serenity_Briefing_01_Serenity_Botswana.mp3` and `Serenity_Briefing_02_Screening_Alliance_Flags.mp3` (this summary read aloud, in two parts under 6 minutes each). Confidence tags follow the Claude HQ scale: Virtually Certain 95%+, Highly Confident 80–95%, Moderately Confident 60–80%, Speculative 40–60%, Low Confidence below 40%.*
+*v2.1 · synced 12/16/26 from WhatsApp exports taken that morning; v2.1 adds the SCREENING ALLIANCE invite link. Companion files: `index.html` (interactive dashboard), `Serenity_Drug_Kits_Tracker.xlsx` (spreadsheet tracker), `Serenity_Briefing_01_Serenity_Botswana.mp3` and `Serenity_Briefing_02_Screening_Alliance_Flags.mp3` (this summary read aloud, in two parts under 6 minutes each). Confidence tags follow the Claude HQ scale: Virtually Certain 95%+, Highly Confident 80–95%, Moderately Confident 60–80%, Speculative 40–60%, Low Confidence below 40%.*
 
 **At a glance:** 3 groups, 31 tasks: 18 done, 9 in progress, 4 not started. Two groups are flagged for review (Botswana and SCREENING ALLIANCE), and Serenity has stalled.
 
@@ -46,7 +46,7 @@ Two groups carry a caution flag. Neither is a verdict; both are reasons to ask b
 
 ## Audit note
 
-- **Checked:** all three exports read end to end; the repo cloned fresh and its groups matched against these chats; the dashboard, Excel and this summary built from one data file and compared task by task by `tools/selfcheck.py`; the Excel recalculated in LibreOffice and its totals compared; the page loaded at phone and desktop sizes with no console errors and the Listen bar tested.
+- **Checked:** all three exports read end to end; all three invite links opened live and matched to their groups; the repo cloned fresh and its groups matched against these chats; the dashboard, Excel and this summary built from one data file and compared task by task by `tools/selfcheck.py`; the Excel recalculated in LibreOffice and its totals compared; the page loaded at phone and desktop sizes with no console errors and the Listen bar tested.
 - **Fixed:** the version now lives in one place instead of six; caution banners now say what the pattern is; every task carries confidence and evidence; `gen_xlsx.py` is committed at last; contact emails and phone numbers are kept out of the public files.
 - **Held back:** none of the 14 new attachments went into the public repo. They include 3 ID documents and 6 passport-style photos, plus parcel photos showing a phone number, a contact card, a third party's company certificate and a social-media image.
 - **Not sure of:** whether the Serenity call, the Botswana kit collection, the tax clearance or the director reappointment happened off the group; and what Bissau's 11/11 message was for.
