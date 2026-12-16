@@ -1,0 +1,669 @@
+{
+  "tracker": {
+    "title": "Serenity Drug Kits Tracker",
+    "version": "2.0",
+    "synced": "12/16/26",
+    "source_note": "WhatsApp exports taken 12/16/26: Serenity (last message 10/13), 2026 Botswana Team (last message 11/11), SCREENING ALLIANCE (last message 12/11)",
+    "repo": "edmundondo/serenitydtk"
+  },
+  "projects": [
+    {
+      "name": "🇿🇦Serenity🇿🇦",
+      "aliases": [
+        "Serenity",
+        "South Africa",
+        "SAHPRA",
+        "MedSerenity"
+      ],
+      "purpose": "Distribution deal for VivaChek drug/screening test kits into South Africa: sourcing via Frank, local commercialization via Nicole (trading as MedSerenity). The critical path is the SAHPRA Medical Devices establishment licence (5 annexures, R15,600 fee, 6–8 week evaluation), whose official requirements have been in hand since 9/25.",
+      "status": "Stalled. No messages since 10/13 (about 9 weeks); the planning call was never confirmed and the SAHPRA application has not been started.",
+      "lastActivity": "10/13/26",
+      "priority": "high",
+      "caution": false,
+      "cautionText": "",
+      "whatsappLink": "https://chat.whatsapp.com/LJWJ0UhQQxU6jmBt1q7PXX?mode=gi_t",
+      "notes": [
+        {
+          "author": "Claude · HQ review",
+          "date": "12/16/26",
+          "text": "No money or signature is at risk right now, so no caution flag. Two items have gone stale: the 5-kit courier to Nicole (unconfirmed since August) and the SAHPRA submission (not started, although the requirements arrived 9/25). One message to the group naming who prepares each annexure and who pays the R15,600 fee would restart it."
+        }
+      ],
+      "tasks": [
+        [
+          "Research SADC certificate-of-origin route (one member state's certification recognized across SADC)",
+          "Dr. Kudzai Nyamuomba",
+          "done",
+          "Raised 8/22; superseded once SAHPRA licensing was confirmed as the actual requirement (8/27)",
+          {
+            "c": "VC",
+            "p": 97,
+            "why": "Stated in chat 8/22 and 8/27"
+          }
+        ],
+        [
+          "Confirm which regulatory path is required to distribute in SA",
+          "Nicole Chitareni",
+          "done",
+          "Ministry contact confirmed 8/27: the SADC certificate helps, but a SAHPRA certificate/licence is still required",
+          {
+            "c": "VC",
+            "p": 97,
+            "why": "Nicole's 8/27 message"
+          }
+        ],
+        [
+          "Arrange courier of 5 test kits to Nicole",
+          "Dr. Kudzai Nyamuomba / Frank",
+          "progress",
+          "Set for 8/26 via The Courier Guy (Louis Trichardt); postponed after Nicole fell ill (8/25). No delivery confirmation anywhere in the chat, and no messages at all since 10/13",
+          {
+            "c": "MC",
+            "p": 65,
+            "why": "Silence isn't proof it wasn't delivered off-chat; confirm with Nicole or Frank"
+          }
+        ],
+        [
+          "Decide which company entity to register/trade under",
+          "Nicole Chitareni / Dr. Kudzai Nyamuomba",
+          "done",
+          "8/27: use Nicole's existing tax-compliant, CSD-registered company (trading as MedSerenity) rather than pay 2x+ to register a new pharma entity",
+          {
+            "c": "VC",
+            "p": 96,
+            "why": "Agreed in chat 8/27"
+          }
+        ],
+        [
+          "Get SAHPRA compliance quotes",
+          "Nicole Chitareni",
+          "done",
+          "Two companies quoted 8/27; Pharmers: R55,000 total, R15,600 for the application stage alone, about 15 working days",
+          {
+            "c": "VC",
+            "p": 97,
+            "why": "Figures posted in chat 8/27"
+          }
+        ],
+        [
+          "Follow up with Pharmers after slow response",
+          "Nicole Chitareni",
+          "done",
+          "Follow-up email sent 8/31; vendor responded and a meeting was held 9/8 at 14:00 CAT",
+          {
+            "c": "VC",
+            "p": 97,
+            "why": "Nicole's 8/31 and 9/8 messages"
+          }
+        ],
+        [
+          "Scope the engagement down to application only",
+          "Dr. Kudzai Nyamuomba",
+          "done",
+          "9/8: only the SAHPRA application is needed; consultation and collection-fee add-ons skipped",
+          {
+            "c": "VC",
+            "p": 95,
+            "why": "Kudzai's 9/8 message, acknowledged by Nicole"
+          }
+        ],
+        [
+          "Visit SAHPRA Radiation Control office in person for direct answers",
+          "~ Norman Nyamuwomba",
+          "done",
+          "Visited the Tygervalley office 9/18; told it handles Radiation Control only, redirected to SAHPRA's Operations Control section online (head office Pretoria, office in Durban)",
+          {
+            "c": "VC",
+            "p": 98,
+            "why": "Norman's 9/18 report"
+          }
+        ],
+        [
+          "Get Nicole's company details and contact info on file",
+          "Dr. Kudzai Nyamuomba",
+          "done",
+          "Company confirmation letter, annual return, tax PIN and email collected 9/17–9/18 so Norman could present a complete package",
+          {
+            "c": "VC",
+            "p": 97,
+            "why": "Documents posted in chat 9/17"
+          }
+        ],
+        [
+          "Get SAHPRA to confirm the actual Medical Devices establishment licence requirements",
+          "~ Norman Nyamuwomba",
+          "done",
+          "SAHPRA's reply (forwarded 9/25): cover letter to the CEO, signed licence application, Excel form, proof of R15,600 payment, CV of the Authorised Representative, Quality Manual; email to mdadmin@sahpra.org.za; 6–8 week evaluation",
+          {
+            "c": "VC",
+            "p": 98,
+            "why": "SAHPRA's text quoted in chat 9/25"
+          }
+        ],
+        [
+          "Schedule a call to walk through the SAHPRA submission steps",
+          "Dr. Kudzai Nyamuomba / Nicole / Norman",
+          "progress",
+          "Requested 9/25; 10/3 call missed, Nicole travelling 10/5–10/6; on 10/13 the team agreed an after-hours slot (Norman free from 5:30pm weekdays). No confirmation it was held, and no messages since",
+          {
+            "c": "HC",
+            "p": 85,
+            "why": "Nothing in chat after 10/13; a call could have happened by phone"
+          }
+        ],
+        [
+          "Compile and submit the 5-annexure SAHPRA application to mdadmin@sahpra.org.za",
+          "Nicole Chitareni / Dr. Kudzai Nyamuomba",
+          "notstarted",
+          "Waiting on the planning call above; no submission mentioned through the 12/16 export",
+          {
+            "c": "HC",
+            "p": 80,
+            "why": "Nothing in chat since 10/13; confirm with Kudzai or Nicole"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "🇧🇼2026 Botswana Team🇧🇼",
+      "aliases": [
+        "Botswana Team",
+        "2026 Botswana Team",
+        "Botswana",
+        "Gaborone",
+        "UNICEF"
+      ],
+      "purpose": "Expanding the same test kit business into Botswana, with Bissau on the ground in Gaborone. Since the 10/16 proposal call the team has held near-daily calls, planned a meeting with Bissau's brother at UNICEF, sent sample kits by bus (10/30), and weighed registering a new company (P2500) against reusing one already set up with Mothusi.",
+      "status": "Slowing. Last message 11/11; the UNICEF meeting and the company decision are both open, and a bank-details message is unexplained.",
+      "lastActivity": "11/11/26",
+      "priority": "medium",
+      "caution": true,
+      "cautionText": "On 11/11 Bissau posted a bank account belonging to a named individual (not a group member) with no explanation, straight after being asked for the UNICEF update. Kudzai asked what it means and the chat has no answer. Hold any payment until Bissau explains in writing who the account holder is and what it is for, and get the registration agent's invoice for the P2500.",
+      "whatsappLink": "https://chat.whatsapp.com/FCASsTy3MrLCW3foimJGr7?mode=gi_t",
+      "notes": [
+        {
+          "author": "Claude · HQ review",
+          "date": "12/16/26",
+          "text": "Flagged for the 11/11 bank details, which were posted without context and never explained in the chat. This is a reason to ask, not a verdict. ID copies were also shared in this group on 10/27 for the company registration; they are deliberately not copied into this tracker or its public repo. If the company set up with Mothusi is reused, his resignation needs his own signed consent and a proper filing; he was removed from the group 10/26, so confirm he agrees first."
+        }
+      ],
+      "tasks": [
+        [
+          "Introduce team and share initial marketing/pricing materials",
+          "Eddie Ed",
+          "done",
+          "Product photo, DrugTestKit_PriceList.docx and the Serenity marketing brochure shared 10/13 ahead of the first call",
+          {
+            "c": "VC",
+            "p": 98,
+            "why": "Files posted in chat 10/13"
+          }
+        ],
+        [
+          "Share expanded product catalogue (28-panel cup list)",
+          "Dr. Kudzai Nyamuomba",
+          "done",
+          "28 Panel Cup List.docx (10 pages) shared 10/15",
+          {
+            "c": "VC",
+            "p": 98,
+            "why": "File posted in chat 10/15"
+          }
+        ],
+        [
+          "Draft Botswana-specific proposal and per-panel pricing",
+          "Dr. Kudzai Nyamuomba",
+          "done",
+          "Proposal docx, Pricing_Per Panel.docx and Botswana_Drug_Test_Kit_Proposal.pdf shared 10/15",
+          {
+            "c": "VC",
+            "p": 98,
+            "why": "Files posted in chat 10/15"
+          }
+        ],
+        [
+          "Review proposal and pricing, agree next steps",
+          "Dr. Kudzai Nyamuomba / Eddie Ed / Bissau",
+          "done",
+          "Reviewed on the 10/16 call. The outcome isn't written down, but by 10/23 the team was working the next steps: UNICEF intro, company paperwork and sample kits",
+          {
+            "c": "MC",
+            "p": 65,
+            "why": "Inferred from what happened next, not stated in chat"
+          }
+        ],
+        [
+          "Hold regular team calls",
+          "Dr. Kudzai Nyamuomba / team",
+          "progress",
+          "Near-daily slot 10/19–10/27, patchy attendance (Bissau out of signal 10/20, Kudzai unavailable 10/23); then 11/2 (2 min, 2 joined) and 11/5. Nothing scheduled after 11/11",
+          {
+            "c": "HC",
+            "p": 90,
+            "why": "Call log in chat; content of calls not recorded"
+          }
+        ],
+        [
+          "Get a meeting with Bissau's brother at UNICEF",
+          "Bissau",
+          "progress",
+          "Raised 10/23; on 10/27 Kudzai said to meet once the kits arrive and an appointment is made; on 11/11 Kudzai asked for an update and got no clear answer",
+          {
+            "c": "HC",
+            "p": 85,
+            "why": "No appointment confirmed in chat"
+          }
+        ],
+        [
+          "Choose the company vehicle: new registration or reuse the company set up with Mothusi",
+          "Bissau / Dr. Kudzai Nyamuomba",
+          "progress",
+          "10/27: Bissau says there's no shelf company but a fresh one can be registered for P2500 including a standard constitution; Kudzai suggests reusing the company created with Mothusi and having him resign to save time. No decision in chat",
+          {
+            "c": "HC",
+            "p": 90,
+            "why": "Both options stated 10/27; no decision recorded"
+          }
+        ],
+        [
+          "Shortlist company names (3 each)",
+          "Dr. Kudzai Nyamuomba / Eddie Ed / Bissau",
+          "progress",
+          "10/27 suggestions. Kudzai: Lesedi Diagnosis, Botho Health Screening, Sedibeng Diagnosis, ClearPath Botswana. Ed: Kalahari BioScreen, Thebe Diagnostics & Safety, Maatla MedicTech Screen, Ikanyo Diagnostics Tech. Bissau's list and a final pick not in chat",
+          {
+            "c": "VC",
+            "p": 95,
+            "why": "Names posted in chat 10/27"
+          }
+        ],
+        [
+          "Provide clear ID copies for the registration",
+          "Eddie Ed / Dr. Kudzai Nyamuomba",
+          "done",
+          "Bissau asked for a clearer copy 10/27; ID images posted the same day (not copied into this tracker)",
+          {
+            "c": "VC",
+            "p": 96,
+            "why": "Images posted in chat 10/27"
+          }
+        ],
+        [
+          "Ship sample kits to Bissau in Gaborone by bus",
+          "Dr. Kudzai Nyamuomba / Frank",
+          "progress",
+          "Parcel photographed 10/29 and sent on a 6am bus 10/30; bus delayed at Mahalapye, due in Gaborone about 3am 10/31, with Bissau's runner arranged to collect. Collection never confirmed in chat",
+          {
+            "c": "MC",
+            "p": 70,
+            "why": "Shipment is documented; receipt isn't"
+          }
+        ],
+        [
+          "Explain the bank details posted 11/11",
+          "Bissau",
+          "notstarted",
+          "Kudzai asked 'What does this mean?' at 11:42 on 11/11; no reply in the export",
+          {
+            "c": "VC",
+            "p": 95,
+            "why": "Export ends without an answer"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "SCREENING ALLIANCE",
+      "aliases": [
+        "Screening Alliance",
+        "Zimbabwe",
+        "CBZ",
+        "Clessy Tax",
+        "Vansen Medical",
+        "Easylife Digital",
+        "Perm Sec"
+      ],
+      "purpose": "Zimbabwe arm of the same VivaChek test kit business. Company and bank setup is run through Advocate Clemence Chibidi (Clessy Tax Consultancy): a CBZ account was opened 12/11 after directors were temporarily removed, and they are now being reappointed. Kudzai has also written to the Permanent Secretary and told Slash Medical and VivaChek that orders must go through Vansen Medical.",
+      "status": "Active. CBZ account opened 12/11; director reappointment paid for the same day and awaiting confirmation; Perm Sec follow-up pending.",
+      "lastActivity": "12/11/26",
+      "priority": "high",
+      "caution": true,
+      "cautionText": "Directors were temporarily removed from the company to get the CBZ account opened and must now be re-added. The $120 for the two director-change filings (CR6) was paid 12/11 by Western Union to an individual rather than to Clessy Tax's business account, with no invoice in the chat. Get a receipt, copies of both filings and the current list of directors, and confirm who can sign on the account.",
+      "whatsappLink": null,
+      "notes": [
+        {
+          "author": "Claude · HQ review",
+          "date": "12/16/26",
+          "text": "Flagged as housekeeping to verify, not a verdict: the consultant is a known contact and the account did open. Worth confirming in writing: the receipt for the $120; copies of the earlier and the new CR6; the current directors; the bank mandate (signatories). Two members who acknowledged the bank paperwork have since left the group (Frank 11/12, Edmund 12/1), and the tax clearance that expired 8 Nov has no renewal in the chat."
+        }
+      ],
+      "tasks": [
+        [
+          "Consider Advocate Chibidi's new company, Easylife Digital (PRAZ-certified computer supplier), for IT-gadget deals",
+          "Dr. Kudzai Nyamuomba",
+          "notstarted",
+          "Offered 10/30 (cellphone registration to follow); Kudzai parked it until the team has capital",
+          {
+            "c": "VC",
+            "p": 95,
+            "why": "Kudzai's 10/30 reply"
+          }
+        ],
+        [
+          "Passport-size photos and proof of residence for the 3 signatories",
+          "Signatories / Dr. Kudzai Nyamuomba",
+          "done",
+          "Requested 11/10; Kudzai sent his photos 11/10. Others' documents not shown, but the account opened 12/11",
+          {
+            "c": "HC",
+            "p": 85,
+            "why": "Implied by the account opening, not shown item by item"
+          }
+        ],
+        [
+          "Resolution letter for the bank",
+          "Clessy Tax / directors",
+          "done",
+          "Bank asked for proof of residence and a resolution letter 11/11; account opened 12/11",
+          {
+            "c": "HC",
+            "p": 80,
+            "why": "Implied by the account opening"
+          }
+        ],
+        [
+          "Renew the company tax clearance (expired 8 Nov)",
+          "Frank Masendu / Advocate Chibidi",
+          "notstarted",
+          "Raised 11/10; Frank acknowledged 11/11 and left the group 11/12. No renewal mentioned since",
+          {
+            "c": "MC",
+            "p": 60,
+            "why": "May have been done off-chat; ask Advocate Chibidi for the renewed certificate"
+          }
+        ],
+        [
+          "Open the company bank account with CBZ",
+          "Advocate Chibidi / Clessy Tax",
+          "done",
+          "Advocate Chibidi reported the account successfully opened 12/11",
+          {
+            "c": "HC",
+            "p": 90,
+            "why": "Reported in chat; no bank letter shown"
+          }
+        ],
+        [
+          "Reappoint the directors temporarily removed for the bank process (CR6)",
+          "Advocate Chibidi",
+          "progress",
+          "12/11: $120 requested for the earlier CR6 and this one; Kudzai paid the same day by Western Union and posted proof. Filing not yet confirmed",
+          {
+            "c": "HC",
+            "p": 85,
+            "why": "Payment shown in chat; filing confirmation not yet posted"
+          }
+        ],
+        [
+          "Email the Permanent Secretary and follow up",
+          "Dr. Kudzai Nyamuomba",
+          "progress",
+          "Email sent 11/24 (ministry not named in chat); follow-up pending",
+          {
+            "c": "VC",
+            "p": 95,
+            "why": "Kudzai's 11/24 message"
+          }
+        ],
+        [
+          "Remind Slash Medical and VivaChek that orders must go through Vansen Medical",
+          "Dr. Kudzai Nyamuomba",
+          "done",
+          "Follow-up email sent 11/24",
+          {
+            "c": "VC",
+            "p": 95,
+            "why": "Kudzai's 11/24 message"
+          }
+        ]
+      ]
+    }
+  ],
+  "status_updates": [
+    [
+      "🇿🇦Serenity🇿🇦",
+      "9/18/26",
+      "Norman's in-person visit to SAHPRA's Cape Town office found it handles Radiation Control only; redirected to SAHPRA's Operations Control section online (head office Pretoria, office in Durban)."
+    ],
+    [
+      "🇿🇦Serenity🇿🇦",
+      "9/25/26",
+      "SAHPRA confirmed the Medical Devices establishment licence requirements by email: cover letter, licence application, Excel form, proof of R15,600 payment, CV, Quality Manual; submit to mdadmin@sahpra.org.za; 6–8 week evaluation."
+    ],
+    [
+      "🇿🇦Serenity🇿🇦",
+      "10/13/26",
+      "Team agreed to hold the submission-planning call after work hours to suit Norman; application not yet compiled or submitted."
+    ],
+    [
+      "🇿🇦Serenity🇿🇦",
+      "12/16/26",
+      "Export taken 12/16 shows no messages since 10/13: no planning call confirmed, no SAHPRA submission, no kit delivery confirmed."
+    ],
+    [
+      "🇧🇼2026 Botswana Team🇧🇼",
+      "10/13/26",
+      "Group stood up for the Botswana expansion; initial marketing and pricing materials shared ahead of the first call."
+    ],
+    [
+      "🇧🇼2026 Botswana Team🇧🇼",
+      "10/16/26",
+      "Botswana-specific proposal and per-panel pricing (shared 10/15) discussed on a call."
+    ],
+    [
+      "🇧🇼2026 Botswana Team🇧🇼",
+      "10/23/26",
+      "Kudzai's reminder list: the UNICEF contact (Bissau's brother) and the cost of shelf-company paperwork."
+    ],
+    [
+      "🇧🇼2026 Botswana Team🇧🇼",
+      "10/27/26",
+      "No shelf company available; a fresh registration costs P2500 with a standard constitution. Name suggestions posted; Kudzai proposed reusing the company set up with Mothusi (removed from the group 10/26). ID copies shared for registration."
+    ],
+    [
+      "🇧🇼2026 Botswana Team🇧🇼",
+      "10/30/26",
+      "Sample kits sent by bus to Gaborone; bus delayed at Mahalapye, due about 3am 10/31. Collection not confirmed in chat."
+    ],
+    [
+      "🇧🇼2026 Botswana Team🇧🇼",
+      "11/11/26",
+      "Asked for the UNICEF update, Bissau posted a third party's bank details with no explanation; Kudzai asked what it means. No answer in the export."
+    ],
+    [
+      "SCREENING ALLIANCE",
+      "10/30/26",
+      "Advocate Chibidi offered his new PRAZ-certified IT supply company for gadget deals; parked until capital is available."
+    ],
+    [
+      "SCREENING ALLIANCE",
+      "11/11/26",
+      "Bank paperwork: passport photos and proof of residence for 3 signatories, a resolution letter, and a tax clearance that expired 8 Nov."
+    ],
+    [
+      "SCREENING ALLIANCE",
+      "11/24/26",
+      "Kudzai emailed the Permanent Secretary and reminded Slash Medical and VivaChek that orders go through Vansen Medical."
+    ],
+    [
+      "SCREENING ALLIANCE",
+      "12/1/26",
+      "Edmund left the group after being unreachable since 11/25; Frank Masendu had left 11/12."
+    ],
+    [
+      "SCREENING ALLIANCE",
+      "12/11/26",
+      "CBZ account opened. $120 paid by Western Union for two director-change filings (CR6) to reappoint the temporarily removed directors."
+    ]
+  ],
+  "contacts": [
+    [
+      "🇿🇦Serenity🇿🇦",
+      "Dr. Kudzai Nyamuomba",
+      "Group organizer / kit sourcing",
+      "Coordinates with supplier Frank"
+    ],
+    [
+      "🇿🇦Serenity🇿🇦",
+      "Nicole Chitareni",
+      "SA local point of contact",
+      "Trades as MedSerenity; based in Louis Trichardt"
+    ],
+    [
+      "🇿🇦Serenity🇿🇦",
+      "~ Norman Nyamuwomba",
+      "SAHPRA liaison",
+      "Visited SAHPRA in person 9/18; got official licence requirements 9/25; free after 5:30pm weekdays"
+    ],
+    [
+      "🇿🇦Serenity🇿🇦",
+      "Eddie Ed",
+      "Group creator",
+      ""
+    ],
+    [
+      "🇧🇼2026 Botswana Team🇧🇼",
+      "Dr. Kudzai Nyamuomba",
+      "Group organizer / kit sourcing",
+      "Drafted the Botswana proposal and pricing; arranged the bus shipment"
+    ],
+    [
+      "🇧🇼2026 Botswana Team🇧🇼",
+      "Eddie Ed",
+      "Group admin / materials",
+      "Shared initial marketing and pricing materials; suggested company names"
+    ],
+    [
+      "🇧🇼2026 Botswana Team🇧🇼",
+      "Bissau",
+      "On the ground in Gaborone",
+      "Company registration quote (P2500) and the UNICEF introduction via his brother"
+    ],
+    [
+      "🇧🇼2026 Botswana Team🇧🇼",
+      "Mothusi",
+      "Former member",
+      "Removed 10/26; an existing company was set up with him"
+    ],
+    [
+      "🇧🇼2026 Botswana Team🇧🇼",
+      "Frank",
+      "Supplier",
+      "Consulted on the bus shipment 10/30"
+    ],
+    [
+      "SCREENING ALLIANCE",
+      "Dr. Kudzai Nyamuomba",
+      "Group organizer",
+      "Paid the $120 for the director filings 12/11; wrote to the Perm Sec and suppliers 11/24"
+    ],
+    [
+      "SCREENING ALLIANCE",
+      "Advocate Clemence Chibidi",
+      "Principal Consultant, Tax & Legal, Clessy Tax Consultancy",
+      "Runs the company and bank paperwork; also owns Easylife Digital"
+    ],
+    [
+      "SCREENING ALLIANCE",
+      "Esnath (shown as ~ Clessy Tax)",
+      "Bank liaison for Clessy Tax",
+      "Added 11/10 to help at the bank"
+    ],
+    [
+      "SCREENING ALLIANCE",
+      "~ Obert Masendu",
+      "Member",
+      "Acknowledged the 11/24 update"
+    ],
+    [
+      "SCREENING ALLIANCE",
+      "~ Maskay",
+      "Member",
+      "Added 11/14"
+    ],
+    [
+      "SCREENING ALLIANCE",
+      "~ Frank Masendu",
+      "Former member",
+      "Asked to renew the tax clearance 11/10; left 11/12"
+    ],
+    [
+      "SCREENING ALLIANCE",
+      "Edmund",
+      "Former member",
+      "Acknowledged the bank paperwork 11/11; unreachable from 11/25; left 12/1"
+    ],
+    [
+      "SCREENING ALLIANCE",
+      "Eddie Ed",
+      "Group admin",
+      "Added 10/19"
+    ]
+  ],
+  "hq_check": {
+    "items": [
+      [
+        "pass",
+        "Right tracker",
+        "Fresh clone of edmundondo/serenitydtk; its groups match these chats (Serenity and Botswana already tracked, SCREENING ALLIANCE added)."
+      ],
+      [
+        "pass",
+        "Three deliverables agree",
+        "Dashboard, Excel and summary are built from one data file (tools/tracker_data.json); the self-check compares groups, task counts and every task's status across all three."
+      ],
+      [
+        "pass",
+        "Caution flags",
+        "Raised on Botswana (unexplained bank details) and SCREENING ALLIANCE (director changes, payment to an individual), each with a plain-words banner and a reviewer note."
+      ],
+      [
+        "pass",
+        "Invite links checked live",
+        "Both existing links opened live on 12/16 and show the right group names (Serenity, 2026 Botswana Team). SCREENING ALLIANCE has no invite link yet."
+      ],
+      [
+        "pass",
+        "Confidence on every task",
+        "Every task carries a label, a percent and the evidence; nothing rated 95% or higher without a direct chat message behind it."
+      ],
+      [
+        "pass",
+        "Read-aloud",
+        "Listen bar on this page (Alt+L to play or pause, Esc to stop) and an MP3 briefing of the summary."
+      ],
+      [
+        "pass",
+        "Privacy",
+        "No phone numbers, bank details or ID images in the public files; none of the 14 new attachments were added to the repo."
+      ],
+      [
+        "pass",
+        "Self-check script",
+        "tools/selfcheck.py passes: JS syntax, version in every spot, counts across the three files, confidence ranges, privacy scan, Listen bar."
+      ],
+      [
+        "pass",
+        "Credential check",
+        "Remote owner edmundondo matched against the commit identity and push login before committing."
+      ]
+    ],
+    "audit_note": [
+      "Audit note",
+      "Checked: all three exports read end to end; repo cloned fresh and matched to these chats; both invite links opened live; dashboard, Excel and summary built from one data file and compared task by task; Excel recalculated in LibreOffice; page loaded at phone and desktop sizes with no console errors; Listen bar tested with Alt+L and Esc.",
+      "Fixed: version now set in one place; caution banners say what the pattern is; confidence and evidence on every task; build scripts committed to tools/; private emails and phone numbers kept out of the public files.",
+      "Held back: none of the 14 new attachments were added to the public repo (3 ID documents, 6 passport-style photos, 2 parcel photos showing a phone number, a contact card, a third party's company certificate, a social-media image).",
+      "Not sure of: whether the Serenity call, the Botswana kit collection, the tax clearance renewal or the director reappointment happened off the group; what Bissau's 11/11 message was for.",
+      "Confidence summary: 31 task ratings: 18 Virtually Certain, 9 Highly Confident, 4 Moderately Confident, none lower."
+    ]
+  }
+}

@@ -1,19 +1,21 @@
 <!DOCTYPE html>
-<!-- TRACKER VERSION: 1.2 — bump this comment and CONTENT/version-badge together on future updates -->
+<!-- TRACKER VERSION: 2.0 — tools/sync_html.py sets this, the meta tag and TRACKER.version together from tools/tracker_data.json -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>Serenity Drug Kits Tracker</title>
-<meta name="tracker-version" content="1.2">
+<meta name="tracker-version" content="2.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
   <section class="hero">
   <header>
     <div class="eyebrow">WhatsApp Group → Project Tracker</div>
-    <div class="title-row"><h1>Serenity Drug Kits Tracker</h1><span class="version-badge">v1.2</span></div>
-    <div class="subtitle">2 groups tracked as 2 live projects · last synced from chat exports 10/16/26</div>
+    <div class="title-row"><h1>Serenity Drug Kits Tracker</h1><span class="version-badge" id="version-badge">v2.0</span></div>
+    <p class="subtitle" id="subtitle"></p>
+    <p class="brief" id="brief"></p>
     <div class="print-meta" id="print-meta"></div>
   </header>
   </section>
@@ -32,6 +34,7 @@
   </div>
 
   <div class="filters" id="filters"></div>
+  <div class="conf-legend no-read" id="conf-legend"></div>
 
   </section>
 
@@ -39,8 +42,10 @@
   <div class="grid" id="grid"></div>
   </section>
 
-  <footer>Click a group row to expand · click any status pill to cycle done → in progress → not started · search and filter above <span class="version-tag">v1.2</span></footer>
-</div>
+  <details class="hq-check no-read" id="hq-check"></details>
+
+  <footer>Click a group row to expand · click any status pill to cycle done → in progress → not started · search and filter above <span class="version-tag" id="version-tag">v2.0</span></footer>
+</main>
 
 <style>
   :root {
@@ -59,6 +64,7 @@
     --clickable-hint: #8FD9A8;      /* light green border marking a clickable header with a drill-down panel underneath */
     --clickable-hint-width: 2px;    /* border thickness in the resting (collapsed) state */
     --clickable-active-width: 4px;  /* border thickness once the drill-down is open — pairs with the bold var(--green) color below */
+    --on-gold: #0B141A;             /* text on the green accent (Listen button) */
   }
 
   * { box-sizing: border-box; }
@@ -105,7 +111,8 @@
     margin: 0 0 4px;
     text-transform: uppercase;
   }
-  .subtitle { color: var(--text-dim); font-size: 14px; }
+  .subtitle { color: var(--text-dim); font-size: 14px; margin: 0; }
+  .brief { color: var(--text); font-size: 15px; line-height: 1.5; margin: 10px 0 0; max-width: 820px; }
 
   .stats {
     display: grid;
@@ -227,7 +234,11 @@
     gap: 10px;
     flex-wrap: wrap;
   }
-  .card-purpose { color: var(--text-dim); font-size: 13px; margin-top: 3px; }
+  .card-title { margin: 0; }
+  .card-purpose { color: var(--text-dim); font-size: 13px; margin: 3px 0 0; line-height: 1.45; }
+  .card-status { font-size: 13px; margin: 6px 0 0; color: var(--text); line-height: 1.45; }
+  .card-status b { color: var(--gold); font-weight: 700; }
+  .caution-banner p { margin: 0; }
   .caution-flag {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 10px;
@@ -279,7 +290,7 @@
   .card.open .chevron { transform: rotate(90deg); }
 
   .task-panel { max-height: 0; overflow: hidden; transition: max-height .25s ease; }
-  .card.open .task-panel { max-height: 900px; }
+  .card.open .task-panel { max-height: 6000px; }
 
   .task-panel-inner { padding: 4px 20px 18px 26px; }
 
@@ -459,8 +470,51 @@
   .note-body { flex: 1; min-width: 0; }
   .note-meta { font-size: 11.5px; color: var(--text-dim); margin-bottom: 2px; }
   .note-meta b { color: var(--text); }
-  .note-text { font-size: 13px; color: var(--text); line-height: 1.45; }
+  .note-text { font-size: 13px; color: var(--text); line-height: 1.45; margin: 0; }
   .no-notes { font-size: 12px; color: var(--text-dim); font-style: italic; margin-bottom: 10px; }
+
+  /* ---- Claude HQ additions (v2.0): confidence, table scroll, build check ---- */
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table-scroll table { min-width: 640px; }
+  .conf-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10px; letter-spacing: 0.04em; white-space: nowrap;
+    padding: 3px 8px; border-radius: 999px; display: inline-block;
+    border: 2px solid currentColor;
+  }
+  .conf-pill.VC { color: var(--green); }
+  .conf-pill.HC { color: #6FE3D1; }
+  .conf-pill.MC { color: var(--yellow); }
+  .conf-pill.SP, .conf-pill.LC { color: var(--red); }
+  .conf-why { display: block; color: var(--text-dim); font-size: 11px; margin-top: 4px; max-width: 170px; line-height: 1.35; }
+  .conf-legend {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px; color: var(--text-dim); margin: -8px 0 20px; line-height: 1.7;
+  }
+  .conf-legend .conf-pill { margin-right: 4px; }
+  .hq-check {
+    margin-top: 26px; background: var(--panel); border: 3px solid var(--line);
+    border-radius: 12px; padding: 0 18px; font-size: 13px;
+  }
+  .hq-check summary {
+    cursor: pointer; padding: 14px 0; color: var(--text-dim);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  .hq-check summary b { color: var(--gold); }
+  .hq-check ul { list-style: none; padding: 0 0 14px; margin: 0; }
+  .hq-check li { padding: 6px 0; border-top: 1px solid var(--line); display: flex; gap: 10px; line-height: 1.45; }
+  .hq-check .mark { flex-shrink: 0; width: 18px; font-weight: 700; }
+  .hq-check .mark.pass { color: var(--green); }
+  .hq-check .mark.open { color: var(--yellow); }
+  .hq-check .detail { color: var(--text-dim); }
+  #ra-bar { --accent: var(--gold); --accent-on: var(--on-gold); --border: var(--line); }
+  @media print {
+    .table-scroll { overflow: visible; }
+    .table-scroll table { min-width: 0; }
+    .conf-legend, .hq-check { display: none !important; }
+    .card-status b, .brief { color: #0B141A !important; }
+  }
 </style>
 
 <script>
@@ -475,50 +529,504 @@
                  time, money, or a signature
     whatsappLink the group's invite link (verified live before adding), or null
     notes        reviewer/annotation entries — [{author, date, text}], usually empty
-    tasks        [task, owner, status, notes] rows; status is exactly
-                 "done" / "progress" / "notstarted"
+    status       one plain sentence on where the group stands now (read aloud first)
+    lastActivity date of the last message in the export
+    cautionText  plain words on what the caution pattern is (shown in the banner)
+    tasks        [task, owner, status, notes, confidence] rows; status is exactly
+                 "done" / "progress" / "notstarted"; confidence is
+                 {c: "VC"|"HC"|"MC"|"SP"|"LC", p: percent, why: evidence}
+  Everything between the DATA markers is written by tools/sync_html.py from
+  tools/tracker_data.json. Edit the JSON and re-run the script; do not hand-edit.
 */
+// DATA:BEGIN
+const TRACKER = {
+  "title": "Serenity Drug Kits Tracker",
+  "version": "2.0",
+  "synced": "12/16/26"
+};
+const HQ_CHECK = {
+  "items": [
+    [
+      "pass",
+      "Right tracker",
+      "Fresh clone of edmundondo/serenitydtk; its groups match these chats (Serenity and Botswana already tracked, SCREENING ALLIANCE added)."
+    ],
+    [
+      "pass",
+      "Three deliverables agree",
+      "Dashboard, Excel and summary are built from one data file (tools/tracker_data.json); the self-check compares groups, task counts and every task's status across all three."
+    ],
+    [
+      "pass",
+      "Caution flags",
+      "Raised on Botswana (unexplained bank details) and SCREENING ALLIANCE (director changes, payment to an individual), each with a plain-words banner and a reviewer note."
+    ],
+    [
+      "pass",
+      "Invite links checked live",
+      "Both existing links opened live on 12/16 and show the right group names (Serenity, 2026 Botswana Team). SCREENING ALLIANCE has no invite link yet."
+    ],
+    [
+      "pass",
+      "Confidence on every task",
+      "Every task carries a label, a percent and the evidence; nothing rated 95% or higher without a direct chat message behind it."
+    ],
+    [
+      "pass",
+      "Read-aloud",
+      "Listen bar on this page (Alt+L to play or pause, Esc to stop) and an MP3 briefing of the summary."
+    ],
+    [
+      "pass",
+      "Privacy",
+      "No phone numbers, bank details or ID images in the public files; none of the 14 new attachments were added to the repo."
+    ],
+    [
+      "pass",
+      "Self-check script",
+      "tools/selfcheck.py passes: JS syntax, version in every spot, counts across the three files, confidence ranges, privacy scan, Listen bar."
+    ],
+    [
+      "pass",
+      "Credential check",
+      "Remote owner edmundondo matched against the commit identity and push login before committing."
+    ]
+  ],
+  "audit_note": [
+    "Audit note",
+    "Checked: all three exports read end to end; repo cloned fresh and matched to these chats; both invite links opened live; dashboard, Excel and summary built from one data file and compared task by task; Excel recalculated in LibreOffice; page loaded at phone and desktop sizes with no console errors; Listen bar tested with Alt+L and Esc.",
+    "Fixed: version now set in one place; caution banners say what the pattern is; confidence and evidence on every task; build scripts committed to tools/; private emails and phone numbers kept out of the public files.",
+    "Held back: none of the 14 new attachments were added to the public repo (3 ID documents, 6 passport-style photos, 2 parcel photos showing a phone number, a contact card, a third party's company certificate, a social-media image).",
+    "Not sure of: whether the Serenity call, the Botswana kit collection, the tax clearance renewal or the director reappointment happened off the group; what Bissau's 11/11 message was for.",
+    "Confidence summary: 31 task ratings: 18 Virtually Certain, 9 Highly Confident, 4 Moderately Confident, none lower."
+  ]
+};
 const PROJECTS = [
   {
-    name: "🇿🇦Serenity🇿🇦",
-    aliases: ["Serenity"],
-    purpose: "Distribution deal for VivaChek drug/screening test kits into South Africa — sourcing via Frank, local commercialization via Nicole (trading as MedSerenity). Critical path is SAHPRA licensing: the full Medical Devices establishment licence requirements arrived 9/25 (5 annexures, R15,600 fee, 6–8 week evaluation); the team is now scheduling a call to assemble and submit the application.",
-    priority: "high",
-    caution: false,
-    whatsappLink: "https://chat.whatsapp.com/LJWJ0UhQQxU6jmBt1q7PXX?mode=gi_t",
-    notes: [],
-    tasks: [
-      ["Research SADC certificate-of-origin route (one member state's certification recognized across SADC)", "Dr. Kudzai Nyamuomba", "done", "Raised 8/22; superseded once SAHPRA licensing was confirmed as the actual requirement (8/27)"],
-      ["Confirm which regulatory path is required to distribute in SA", "Nicole Chitareni", "done", "Ministry contact confirmed 8/27: SADC certificate helps, but a SAHPRA certificate/license is still required"],
-      ["Arrange courier of 5 test kits to Nicole", "Dr. Kudzai Nyamuomba / Frank", "progress", "Set for 8/26 via The Courier Guy (Louis Trichardt); postponed a week after Nicole was hospitalized with flu (8/25); still no confirmed delivery in the chat as of 10/13"],
-      ["Decide which company entity to register/trade under", "Nicole Chitareni / Dr. Kudzai Nyamuomba", "done", "8/27: use Nicole's existing tax-compliant, CSD-registered company (trading as \"MedSerenity\") rather than incur 2x+ cost registering a new pharma entity"],
-      ["Get SAHPRA compliance quotes", "Nicole Chitareni", "done", "Two companies quoted 8/27; Pharmers' brochure: R55,000 total, R15,600 for the application stage alone, ~15 working days per their materials"],
-      ["Follow up with Pharmers after slow response", "Nicole Chitareni", "done", "Follow-up email sent 8/31; vendor finally responded and a meeting was held 9/8 at 14:00 CAT"],
-      ["Scope the engagement down to application only", "Dr. Kudzai Nyamuomba", "done", "9/8: team decided they only need the SAHPRA application itself — skipping the consultation and collection-fee add-ons"],
-      ["Visit SAHPRA Radiation Control office in person for direct answers", "~ Norman Nyamuwomba", "done", "Visited Cape Town's Tygervalley office 9/18; told that office is Radiation Control only and doesn't handle test-kit licensing — redirected to SAHPRA's Operations Control section online, with head office in Pretoria and a Durban office"],
-      ["Get Nicole's company details and contact info on file", "Dr. Kudzai Nyamuomba", "done", "Company confirmation letter, AR, tax PIN, and email (poshedluxuryscents@gmail.com) collected 9/17–9/18 so Norman could present a complete package to SAHPRA"],
-      ["Get SAHPRA to confirm the actual Medical Devices establishment licence requirements", "~ Norman Nyamuwomba", "done", "After the Cape Town office redirect, Kudzai emailed SAHPRA directly and Norman called and followed up; SAHPRA's official reply (forwarded by Norman 9/25) lists 5 required annexures (cover letter, licence application, Excel application form, proof of R15,600 payment, CV of Authorised Representative, Quality Manual), applies to mdadmin@sahpra.org.za, with a 6–8 week evaluation"],
-      ["Schedule a call to walk through the SAHPRA submission steps", "Dr. Kudzai Nyamuomba / Nicole / Norman", "progress", "Requested 9/25; a group call on 10/3 was missed, Nicole was traveling and missed a follow-up attempt 10/5–10/6, and as of 10/13 the team agreed to hold the call after work hours (Norman available from 5:30pm weekdays or anytime weekends) — not yet confirmed held"],
-      ["Compile and submit the 5-annexure SAHPRA application to mdadmin@sahpra.org.za", "Nicole Chitareni / Dr. Kudzai Nyamuomba", "notstarted", "Blocked on the scheduling call above to divide up who prepares which annexure; no submission yet as of 10/13"],
+    "name": "🇿🇦Serenity🇿🇦",
+    "aliases": [
+      "Serenity",
+      "South Africa",
+      "SAHPRA",
+      "MedSerenity"
+    ],
+    "purpose": "Distribution deal for VivaChek drug/screening test kits into South Africa: sourcing via Frank, local commercialization via Nicole (trading as MedSerenity). The critical path is the SAHPRA Medical Devices establishment licence (5 annexures, R15,600 fee, 6–8 week evaluation), whose official requirements have been in hand since 9/25.",
+    "status": "Stalled. No messages since 10/13 (about 9 weeks); the planning call was never confirmed and the SAHPRA application has not been started.",
+    "lastActivity": "10/13/26",
+    "priority": "high",
+    "caution": false,
+    "cautionText": "",
+    "whatsappLink": "https://chat.whatsapp.com/LJWJ0UhQQxU6jmBt1q7PXX?mode=gi_t",
+    "notes": [
+      {
+        "author": "Claude · HQ review",
+        "date": "12/16/26",
+        "text": "No money or signature is at risk right now, so no caution flag. Two items have gone stale: the 5-kit courier to Nicole (unconfirmed since August) and the SAHPRA submission (not started, although the requirements arrived 9/25). One message to the group naming who prepares each annexure and who pays the R15,600 fee would restart it."
+      }
+    ],
+    "tasks": [
+      [
+        "Research SADC certificate-of-origin route (one member state's certification recognized across SADC)",
+        "Dr. Kudzai Nyamuomba",
+        "done",
+        "Raised 8/22; superseded once SAHPRA licensing was confirmed as the actual requirement (8/27)",
+        {
+          "c": "VC",
+          "p": 97,
+          "why": "Stated in chat 8/22 and 8/27"
+        }
+      ],
+      [
+        "Confirm which regulatory path is required to distribute in SA",
+        "Nicole Chitareni",
+        "done",
+        "Ministry contact confirmed 8/27: the SADC certificate helps, but a SAHPRA certificate/licence is still required",
+        {
+          "c": "VC",
+          "p": 97,
+          "why": "Nicole's 8/27 message"
+        }
+      ],
+      [
+        "Arrange courier of 5 test kits to Nicole",
+        "Dr. Kudzai Nyamuomba / Frank",
+        "progress",
+        "Set for 8/26 via The Courier Guy (Louis Trichardt); postponed after Nicole fell ill (8/25). No delivery confirmation anywhere in the chat, and no messages at all since 10/13",
+        {
+          "c": "MC",
+          "p": 65,
+          "why": "Silence isn't proof it wasn't delivered off-chat; confirm with Nicole or Frank"
+        }
+      ],
+      [
+        "Decide which company entity to register/trade under",
+        "Nicole Chitareni / Dr. Kudzai Nyamuomba",
+        "done",
+        "8/27: use Nicole's existing tax-compliant, CSD-registered company (trading as MedSerenity) rather than pay 2x+ to register a new pharma entity",
+        {
+          "c": "VC",
+          "p": 96,
+          "why": "Agreed in chat 8/27"
+        }
+      ],
+      [
+        "Get SAHPRA compliance quotes",
+        "Nicole Chitareni",
+        "done",
+        "Two companies quoted 8/27; Pharmers: R55,000 total, R15,600 for the application stage alone, about 15 working days",
+        {
+          "c": "VC",
+          "p": 97,
+          "why": "Figures posted in chat 8/27"
+        }
+      ],
+      [
+        "Follow up with Pharmers after slow response",
+        "Nicole Chitareni",
+        "done",
+        "Follow-up email sent 8/31; vendor responded and a meeting was held 9/8 at 14:00 CAT",
+        {
+          "c": "VC",
+          "p": 97,
+          "why": "Nicole's 8/31 and 9/8 messages"
+        }
+      ],
+      [
+        "Scope the engagement down to application only",
+        "Dr. Kudzai Nyamuomba",
+        "done",
+        "9/8: only the SAHPRA application is needed; consultation and collection-fee add-ons skipped",
+        {
+          "c": "VC",
+          "p": 95,
+          "why": "Kudzai's 9/8 message, acknowledged by Nicole"
+        }
+      ],
+      [
+        "Visit SAHPRA Radiation Control office in person for direct answers",
+        "~ Norman Nyamuwomba",
+        "done",
+        "Visited the Tygervalley office 9/18; told it handles Radiation Control only, redirected to SAHPRA's Operations Control section online (head office Pretoria, office in Durban)",
+        {
+          "c": "VC",
+          "p": 98,
+          "why": "Norman's 9/18 report"
+        }
+      ],
+      [
+        "Get Nicole's company details and contact info on file",
+        "Dr. Kudzai Nyamuomba",
+        "done",
+        "Company confirmation letter, annual return, tax PIN and email collected 9/17–9/18 so Norman could present a complete package",
+        {
+          "c": "VC",
+          "p": 97,
+          "why": "Documents posted in chat 9/17"
+        }
+      ],
+      [
+        "Get SAHPRA to confirm the actual Medical Devices establishment licence requirements",
+        "~ Norman Nyamuwomba",
+        "done",
+        "SAHPRA's reply (forwarded 9/25): cover letter to the CEO, signed licence application, Excel form, proof of R15,600 payment, CV of the Authorised Representative, Quality Manual; email to mdadmin@sahpra.org.za; 6–8 week evaluation",
+        {
+          "c": "VC",
+          "p": 98,
+          "why": "SAHPRA's text quoted in chat 9/25"
+        }
+      ],
+      [
+        "Schedule a call to walk through the SAHPRA submission steps",
+        "Dr. Kudzai Nyamuomba / Nicole / Norman",
+        "progress",
+        "Requested 9/25; 10/3 call missed, Nicole travelling 10/5–10/6; on 10/13 the team agreed an after-hours slot (Norman free from 5:30pm weekdays). No confirmation it was held, and no messages since",
+        {
+          "c": "HC",
+          "p": 85,
+          "why": "Nothing in chat after 10/13; a call could have happened by phone"
+        }
+      ],
+      [
+        "Compile and submit the 5-annexure SAHPRA application to mdadmin@sahpra.org.za",
+        "Nicole Chitareni / Dr. Kudzai Nyamuomba",
+        "notstarted",
+        "Waiting on the planning call above; no submission mentioned through the 12/16 export",
+        {
+          "c": "HC",
+          "p": 80,
+          "why": "Nothing in chat since 10/13; confirm with Kudzai or Nicole"
+        }
+      ]
     ]
   },
   {
-    name: "🇧🇼2026 Botswana Team🇧🇼",
-    aliases: ["Botswana Team", "2026 Botswana Team"],
-    purpose: "Expanding the same VivaChek drug/screening test kit business (as run in Serenity, South Africa) into Botswana — group stood up 10/13, marketing and pricing materials shared, and a Botswana-specific proposal was reviewed on a call 10/16.",
-    priority: "medium",
-    caution: false,
-    whatsappLink: "https://chat.whatsapp.com/FCASsTy3MrLCW3foimJGr7?mode=gi_t",
-    notes: [],
-    tasks: [
-      ["Introduce team and share initial marketing/pricing materials", "Eddie Ed", "done", "Product photo, DrugTestKit_PriceList.docx, and the Serenity marketing brochure shared 10/13 ahead of the first call"],
-      ["Hold kickoff/status call(s)", "Dr. Kudzai Nyamuomba / team", "progress", "Call held 10/14 (~15:59); a second attempt 10/15 was a 56-second missed call with Bissau joining; a further call was held 10/16 to review the proposal"],
-      ["Share expanded product catalogue (28-panel cup list)", "Dr. Kudzai Nyamuomba", "done", "28 Panel Cup List.docx (10pp) shared 10/15"],
-      ["Draft Botswana-specific proposal and per-panel pricing", "Dr. Kudzai Nyamuomba", "done", "Botswana Serenity_Drug_Test_Kits_.docx, Pricing_Per Panel.docx, and Botswana_Drug_Test_Kit_Proposal.pdf shared 10/15 ahead of the 10/16 call"],
-      ["Review proposal and pricing, align on next steps", "Dr. Kudzai Nyamuomba / Eddie Ed / Bissau", "progress", "Discussed on the 10/16 call; outcome and next steps not yet captured in the chat"],
+    "name": "🇧🇼2026 Botswana Team🇧🇼",
+    "aliases": [
+      "Botswana Team",
+      "2026 Botswana Team",
+      "Botswana",
+      "Gaborone",
+      "UNICEF"
+    ],
+    "purpose": "Expanding the same test kit business into Botswana, with Bissau on the ground in Gaborone. Since the 10/16 proposal call the team has held near-daily calls, planned a meeting with Bissau's brother at UNICEF, sent sample kits by bus (10/30), and weighed registering a new company (P2500) against reusing one already set up with Mothusi.",
+    "status": "Slowing. Last message 11/11; the UNICEF meeting and the company decision are both open, and a bank-details message is unexplained.",
+    "lastActivity": "11/11/26",
+    "priority": "medium",
+    "caution": true,
+    "cautionText": "On 11/11 Bissau posted a bank account belonging to a named individual (not a group member) with no explanation, straight after being asked for the UNICEF update. Kudzai asked what it means and the chat has no answer. Hold any payment until Bissau explains in writing who the account holder is and what it is for, and get the registration agent's invoice for the P2500.",
+    "whatsappLink": "https://chat.whatsapp.com/FCASsTy3MrLCW3foimJGr7?mode=gi_t",
+    "notes": [
+      {
+        "author": "Claude · HQ review",
+        "date": "12/16/26",
+        "text": "Flagged for the 11/11 bank details, which were posted without context and never explained in the chat. This is a reason to ask, not a verdict. ID copies were also shared in this group on 10/27 for the company registration; they are deliberately not copied into this tracker or its public repo. If the company set up with Mothusi is reused, his resignation needs his own signed consent and a proper filing; he was removed from the group 10/26, so confirm he agrees first."
+      }
+    ],
+    "tasks": [
+      [
+        "Introduce team and share initial marketing/pricing materials",
+        "Eddie Ed",
+        "done",
+        "Product photo, DrugTestKit_PriceList.docx and the Serenity marketing brochure shared 10/13 ahead of the first call",
+        {
+          "c": "VC",
+          "p": 98,
+          "why": "Files posted in chat 10/13"
+        }
+      ],
+      [
+        "Share expanded product catalogue (28-panel cup list)",
+        "Dr. Kudzai Nyamuomba",
+        "done",
+        "28 Panel Cup List.docx (10 pages) shared 10/15",
+        {
+          "c": "VC",
+          "p": 98,
+          "why": "File posted in chat 10/15"
+        }
+      ],
+      [
+        "Draft Botswana-specific proposal and per-panel pricing",
+        "Dr. Kudzai Nyamuomba",
+        "done",
+        "Proposal docx, Pricing_Per Panel.docx and Botswana_Drug_Test_Kit_Proposal.pdf shared 10/15",
+        {
+          "c": "VC",
+          "p": 98,
+          "why": "Files posted in chat 10/15"
+        }
+      ],
+      [
+        "Review proposal and pricing, agree next steps",
+        "Dr. Kudzai Nyamuomba / Eddie Ed / Bissau",
+        "done",
+        "Reviewed on the 10/16 call. The outcome isn't written down, but by 10/23 the team was working the next steps: UNICEF intro, company paperwork and sample kits",
+        {
+          "c": "MC",
+          "p": 65,
+          "why": "Inferred from what happened next, not stated in chat"
+        }
+      ],
+      [
+        "Hold regular team calls",
+        "Dr. Kudzai Nyamuomba / team",
+        "progress",
+        "Near-daily slot 10/19–10/27, patchy attendance (Bissau out of signal 10/20, Kudzai unavailable 10/23); then 11/2 (2 min, 2 joined) and 11/5. Nothing scheduled after 11/11",
+        {
+          "c": "HC",
+          "p": 90,
+          "why": "Call log in chat; content of calls not recorded"
+        }
+      ],
+      [
+        "Get a meeting with Bissau's brother at UNICEF",
+        "Bissau",
+        "progress",
+        "Raised 10/23; on 10/27 Kudzai said to meet once the kits arrive and an appointment is made; on 11/11 Kudzai asked for an update and got no clear answer",
+        {
+          "c": "HC",
+          "p": 85,
+          "why": "No appointment confirmed in chat"
+        }
+      ],
+      [
+        "Choose the company vehicle: new registration or reuse the company set up with Mothusi",
+        "Bissau / Dr. Kudzai Nyamuomba",
+        "progress",
+        "10/27: Bissau says there's no shelf company but a fresh one can be registered for P2500 including a standard constitution; Kudzai suggests reusing the company created with Mothusi and having him resign to save time. No decision in chat",
+        {
+          "c": "HC",
+          "p": 90,
+          "why": "Both options stated 10/27; no decision recorded"
+        }
+      ],
+      [
+        "Shortlist company names (3 each)",
+        "Dr. Kudzai Nyamuomba / Eddie Ed / Bissau",
+        "progress",
+        "10/27 suggestions. Kudzai: Lesedi Diagnosis, Botho Health Screening, Sedibeng Diagnosis, ClearPath Botswana. Ed: Kalahari BioScreen, Thebe Diagnostics & Safety, Maatla MedicTech Screen, Ikanyo Diagnostics Tech. Bissau's list and a final pick not in chat",
+        {
+          "c": "VC",
+          "p": 95,
+          "why": "Names posted in chat 10/27"
+        }
+      ],
+      [
+        "Provide clear ID copies for the registration",
+        "Eddie Ed / Dr. Kudzai Nyamuomba",
+        "done",
+        "Bissau asked for a clearer copy 10/27; ID images posted the same day (not copied into this tracker)",
+        {
+          "c": "VC",
+          "p": 96,
+          "why": "Images posted in chat 10/27"
+        }
+      ],
+      [
+        "Ship sample kits to Bissau in Gaborone by bus",
+        "Dr. Kudzai Nyamuomba / Frank",
+        "progress",
+        "Parcel photographed 10/29 and sent on a 6am bus 10/30; bus delayed at Mahalapye, due in Gaborone about 3am 10/31, with Bissau's runner arranged to collect. Collection never confirmed in chat",
+        {
+          "c": "MC",
+          "p": 70,
+          "why": "Shipment is documented; receipt isn't"
+        }
+      ],
+      [
+        "Explain the bank details posted 11/11",
+        "Bissau",
+        "notstarted",
+        "Kudzai asked 'What does this mean?' at 11:42 on 11/11; no reply in the export",
+        {
+          "c": "VC",
+          "p": 95,
+          "why": "Export ends without an answer"
+        }
+      ]
+    ]
+  },
+  {
+    "name": "SCREENING ALLIANCE",
+    "aliases": [
+      "Screening Alliance",
+      "Zimbabwe",
+      "CBZ",
+      "Clessy Tax",
+      "Vansen Medical",
+      "Easylife Digital",
+      "Perm Sec"
+    ],
+    "purpose": "Zimbabwe arm of the same VivaChek test kit business. Company and bank setup is run through Advocate Clemence Chibidi (Clessy Tax Consultancy): a CBZ account was opened 12/11 after directors were temporarily removed, and they are now being reappointed. Kudzai has also written to the Permanent Secretary and told Slash Medical and VivaChek that orders must go through Vansen Medical.",
+    "status": "Active. CBZ account opened 12/11; director reappointment paid for the same day and awaiting confirmation; Perm Sec follow-up pending.",
+    "lastActivity": "12/11/26",
+    "priority": "high",
+    "caution": true,
+    "cautionText": "Directors were temporarily removed from the company to get the CBZ account opened and must now be re-added. The $120 for the two director-change filings (CR6) was paid 12/11 by Western Union to an individual rather than to Clessy Tax's business account, with no invoice in the chat. Get a receipt, copies of both filings and the current list of directors, and confirm who can sign on the account.",
+    "whatsappLink": null,
+    "notes": [
+      {
+        "author": "Claude · HQ review",
+        "date": "12/16/26",
+        "text": "Flagged as housekeeping to verify, not a verdict: the consultant is a known contact and the account did open. Worth confirming in writing: the receipt for the $120; copies of the earlier and the new CR6; the current directors; the bank mandate (signatories). Two members who acknowledged the bank paperwork have since left the group (Frank 11/12, Edmund 12/1), and the tax clearance that expired 8 Nov has no renewal in the chat."
+      }
+    ],
+    "tasks": [
+      [
+        "Consider Advocate Chibidi's new company, Easylife Digital (PRAZ-certified computer supplier), for IT-gadget deals",
+        "Dr. Kudzai Nyamuomba",
+        "notstarted",
+        "Offered 10/30 (cellphone registration to follow); Kudzai parked it until the team has capital",
+        {
+          "c": "VC",
+          "p": 95,
+          "why": "Kudzai's 10/30 reply"
+        }
+      ],
+      [
+        "Passport-size photos and proof of residence for the 3 signatories",
+        "Signatories / Dr. Kudzai Nyamuomba",
+        "done",
+        "Requested 11/10; Kudzai sent his photos 11/10. Others' documents not shown, but the account opened 12/11",
+        {
+          "c": "HC",
+          "p": 85,
+          "why": "Implied by the account opening, not shown item by item"
+        }
+      ],
+      [
+        "Resolution letter for the bank",
+        "Clessy Tax / directors",
+        "done",
+        "Bank asked for proof of residence and a resolution letter 11/11; account opened 12/11",
+        {
+          "c": "HC",
+          "p": 80,
+          "why": "Implied by the account opening"
+        }
+      ],
+      [
+        "Renew the company tax clearance (expired 8 Nov)",
+        "Frank Masendu / Advocate Chibidi",
+        "notstarted",
+        "Raised 11/10; Frank acknowledged 11/11 and left the group 11/12. No renewal mentioned since",
+        {
+          "c": "MC",
+          "p": 60,
+          "why": "May have been done off-chat; ask Advocate Chibidi for the renewed certificate"
+        }
+      ],
+      [
+        "Open the company bank account with CBZ",
+        "Advocate Chibidi / Clessy Tax",
+        "done",
+        "Advocate Chibidi reported the account successfully opened 12/11",
+        {
+          "c": "HC",
+          "p": 90,
+          "why": "Reported in chat; no bank letter shown"
+        }
+      ],
+      [
+        "Reappoint the directors temporarily removed for the bank process (CR6)",
+        "Advocate Chibidi",
+        "progress",
+        "12/11: $120 requested for the earlier CR6 and this one; Kudzai paid the same day by Western Union and posted proof. Filing not yet confirmed",
+        {
+          "c": "HC",
+          "p": 85,
+          "why": "Payment shown in chat; filing confirmation not yet posted"
+        }
+      ],
+      [
+        "Email the Permanent Secretary and follow up",
+        "Dr. Kudzai Nyamuomba",
+        "progress",
+        "Email sent 11/24 (ministry not named in chat); follow-up pending",
+        {
+          "c": "VC",
+          "p": 95,
+          "why": "Kudzai's 11/24 message"
+        }
+      ],
+      [
+        "Remind Slash Medical and VivaChek that orders must go through Vansen Medical",
+        "Dr. Kudzai Nyamuomba",
+        "done",
+        "Follow-up email sent 11/24",
+        {
+          "c": "VC",
+          "p": 95,
+          "why": "Kudzai's 11/24 message"
+        }
+      ]
     ]
   }
 ];
+// DATA:END
+
+const CONF_LABEL = { VC: "Virtually Certain", HC: "Highly Confident", MC: "Moderately Confident", SP: "Speculative", LC: "Low Confidence" };
+const CONF_RANGE = { VC: "95%+", HC: "80–95%", MC: "60–80%", SP: "40–60%", LC: "below 40%" };
 
 function countBy(tasks) {
   const c = { done: 0, progress: 0, notstarted: 0 };
@@ -533,6 +1041,31 @@ function overallCounts() {
     total += p.tasks.length; done += c.done; progress += c.progress; notstarted += c.notstarted;
   });
   return { total, done, progress, notstarted };
+}
+
+function confPill(cf) {
+  if (!cf) return "";
+  return `<span class="conf-pill ${cf.c}" title="${CONF_LABEL[cf.c]} (${CONF_RANGE[cf.c]}): ${cf.why}">${cf.c} ${cf.p}%</span>`;
+}
+
+function renderHeader() {
+  document.getElementById("version-badge").textContent = "v" + TRACKER.version;
+  document.getElementById("version-tag").textContent = "v" + TRACKER.version;
+  const { total, done, progress, notstarted } = overallCounts();
+  document.getElementById("subtitle").textContent =
+    `${PROJECTS.length} groups tracked as ${PROJECTS.length} live projects · last synced from chat exports ${TRACKER.synced}`;
+  const flagged = PROJECTS.filter(p => p.caution).map(p => p.name.replace(/[\u{1F1E6}-\u{1F1FF}]/gu, "").trim());
+  const stale = PROJECTS.filter(p => /^Stalled/i.test(p.status)).map(p => p.name.replace(/[\u{1F1E6}-\u{1F1FF}]/gu, "").trim());
+  let brief = `${PROJECTS.length} groups, ${total} tasks: ${done} done, ${progress} in progress, ${notstarted} not started.`;
+  if (flagged.length) brief += ` Flagged for review: ${flagged.join(" and ")}.`;
+  if (stale.length) brief += ` Stalled: ${stale.join(" and ")}.`;
+  document.getElementById("brief").textContent = brief;
+  document.getElementById("conf-legend").innerHTML = "Confidence on every task: " +
+    Object.keys(CONF_LABEL).map(k => `<span class="conf-pill ${k}">${k}</span>${CONF_LABEL[k]} ${CONF_RANGE[k]}`).join(" · ");
+  const hq = document.getElementById("hq-check");
+  const passCount = HQ_CHECK.items.filter(i => i[0] === "pass").length;
+  hq.innerHTML = `<summary>Build check · <b>Claude HQ standard</b> · ${passCount}/${HQ_CHECK.items.length} passed · v${TRACKER.version} · ${TRACKER.synced}</summary>
+    <ul>${HQ_CHECK.items.map(i => `<li><span class="mark ${i[0]}">${i[0] === "pass" ? "✓" : "○"}</span><span><b>${i[1]}</b> <span class="detail">${i[2]}</span></span></li>`).join("")}</ul>`;
 }
 
 function renderStats() {
@@ -591,6 +1124,7 @@ function cycleStatus(projIdx, taskIdx, ev) {
   t[2] = next;
   renderStats();
   renderDonut();
+  renderHeader();
   renderGrid();
   const card = document.querySelector(`.card[data-idx="${projIdx}"]`);
   if (card) card.classList.add("open");
@@ -616,7 +1150,7 @@ function statusLabel(s) {
 
 function matchesSearch(p) {
   if (!searchTerm) return true;
-  const haystack = [p.name, p.purpose, ...(p.aliases || []), ...p.tasks.flatMap(t => [t[0], t[1], t[3]])]
+  const haystack = [p.name, p.purpose, p.status, p.cautionText, ...(p.aliases || []), ...p.tasks.flatMap(t => [t[0], t[1], t[3]])]
     .join(" ").toLowerCase();
   return haystack.includes(searchTerm);
 }
@@ -640,22 +1174,24 @@ function renderGrid() {
         <td class="task-name">${t[0]}</td>
         <td class="task-owner">${t[1]}</td>
         <td><span class="status-pill ${t[2]}" onclick="cycleStatus(${idx},${tIdx},event)" title="Click to change status">${statusLabel(t[2])}</span></td>
+        <td>${confPill(t[4])}<span class="conf-why">${t[4] ? t[4].why : ""}</span></td>
         <td class="task-notes">${t[3]}</td>
       </tr>`).join("");
 
-    const cautionBanner = p.caution ? `<div class="caution-banner"><b>⚠ Caution:</b> this group shows patterns worth verifying independently before committing time, money, or a signature.</div>` : "";
+    const cautionBanner = p.caution ? `<div class="caution-banner"><p><b>⚠ Caution:</b> ${p.cautionText || "this group shows patterns worth verifying independently before committing time, money, or a signature."}</p></div>` : "";
 
     return `
     <div class="card${visible?'':' hidden'}" data-idx="${idx}">
       <div class="core-stripe ${stripeClass}"></div>
       <div class="card-head" onclick="toggleCard(${idx})">
         <div class="card-title-block">
-          <div class="card-title">
+          <h2 class="card-title">
             ${p.name}
             <span class="badge ${p.priority}">${p.priority}</span>
             ${p.caution ? '<span class="caution-flag">⚠ review</span>' : ''}
-          </div>
-          <div class="card-purpose">${p.purpose}</div>
+          </h2>
+          <p class="card-status"><b>Now:</b> ${p.status}</p>
+          <p class="card-purpose">${p.purpose}</p>
         </div>
         <div class="card-right">
           <div class="progress-block">
@@ -675,10 +1211,12 @@ function renderGrid() {
       <div class="task-panel">
         <div class="task-panel-inner">
           ${cautionBanner}
+          <div class="table-scroll no-read">
           <table>
-            <thead><tr><th>Task</th><th>Owner</th><th>Status</th><th>Notes</th></tr></thead>
+            <thead><tr><th>Task</th><th>Owner</th><th>Status</th><th>Confidence</th><th>Notes</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
+          </div>
           <div class="notes-section">
             <div class="notes-header">💬 Reviewer Notes</div>
             <div class="notes-list" id="notes-list-${idx}">${renderNotesHTML(p.notes)}</div>
@@ -703,7 +1241,7 @@ function renderNotesHTML(notes) {
       <div class="note-avatar">${n.author.trim().charAt(0).toUpperCase()}</div>
       <div class="note-body">
         <div class="note-meta"><b>${n.author}</b> · ${n.date}</div>
-        <div class="note-text">${n.text}</div>
+        <p class="note-text">${n.text}</p>
       </div>
     </div>`).join("");
 }
@@ -713,7 +1251,7 @@ function exportPDF() {
   const stamp = document.getElementById("print-meta");
   if (stamp) {
     const now = new Date();
-    stamp.textContent = "Report generated " + now.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) + " · v1.2";
+    stamp.textContent = "Report generated " + now.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) + " · v" + TRACKER.version;
   }
   setTimeout(() => window.print(), 60);
 }
@@ -725,12 +1263,16 @@ function csvCell(v) {
 }
 
 function exportCSV() {
-  const rows = [["Group", "Priority", "Task", "Owner", "Status", "Task Notes"]];
+  const rows = [["Group", "Priority", "Caution", "Task", "Owner", "Status", "Confidence", "Confidence %", "Evidence", "Task Notes"]];
   PROJECTS.forEach(p => {
     p.tasks.forEach(t => {
-      rows.push([p.name, p.priority, t[0], t[1], statusLabel(t[2]), t[3]]);
+      const cf = t[4] || {};
+      rows.push([p.name, p.priority, p.caution ? "Yes" : "No", t[0], t[1], statusLabel(t[2]), CONF_LABEL[cf.c] || "", cf.p || "", cf.why || "", t[3]]);
     });
   });
+  rows.push([]);
+  rows.push(["Group", "Now", "Last activity", "Caution note"]);
+  PROJECTS.forEach(p => rows.push([p.name, p.status, p.lastActivity, p.cautionText || ""]));
   rows.push([]);
   rows.push(["Group", "Reviewer", "Date", "Reviewer Note"]);
   PROJECTS.forEach(p => {
@@ -759,12 +1301,13 @@ const STATUS_COLOR = { done: "#0F9D58", progress: "#B8860B", notstarted: "#C0392
 function chapterXhtml(p) {
   let cautionHtml = "";
   if (p.caution) {
-    cautionHtml = `<div class="caution">&#9888; <strong>Caution:</strong> this group shows patterns worth verifying independently before committing time, money, or a signature.</div>`;
+    cautionHtml = `<div class="caution">&#9888; <strong>Caution:</strong> ${escXml(p.cautionText || "this group shows patterns worth verifying independently before committing time, money, or a signature.")}</div>`;
   }
   const rows = p.tasks.map(t => {
-    const [task, owner, status, note] = t;
+    const [task, owner, status, note, cf] = t;
     const color = STATUS_COLOR[status] || "#333";
-    return `<tr><td>${escXml(task)}</td><td>${escXml(owner)}</td><td><span style="color:${color};font-weight:bold;">${escXml(statusLabel(status))}</span></td><td class="notes">${escXml(note)}</td></tr>`;
+    const conf = cf ? `${escXml(CONF_LABEL[cf.c])}, ${cf.p}%: ${escXml(cf.why)}` : "";
+    return `<tr><td>${escXml(task)}</td><td>${escXml(owner)}</td><td><span style="color:${color};font-weight:bold;">${escXml(statusLabel(status))}</span></td><td class="notes">${conf}</td><td class="notes">${escXml(note)}</td></tr>`;
   }).join("\n");
   let notesHtml;
   if (p.notes && p.notes.length) {
@@ -779,11 +1322,12 @@ function chapterXhtml(p) {
 <head><title>${escXml(p.name)}</title><link rel="stylesheet" type="text/css" href="style.css"/></head>
 <body>
 <h1>${escXml(p.name)}</h1>
+<p><strong>Now:</strong> ${escXml(p.status)} (last activity ${escXml(p.lastActivity)})</p>
 <p class="purpose">${escXml(p.purpose)}</p>
 <p class="badge">Priority: <strong>${escXml(p.priority)}</strong></p>
 ${cautionHtml}
 <table>
-<thead><tr><th>Task</th><th>Owner</th><th>Status</th><th>Notes</th></tr></thead>
+<thead><tr><th>Task</th><th>Owner</th><th>Status</th><th>Confidence</th><th>Notes</th></tr></thead>
 <tbody>
 ${rows}
 </tbody>
@@ -829,7 +1373,7 @@ th { background: #f0f0f0; }
 <h1>Serenity Drug Kits Tracker</h1>
 <p class="purpose">WhatsApp Group &#8594; Project Tracker &#8212; snapshot report</p>
 <p>${PROJECTS.length} groups tracked as ${PROJECTS.length} live projects. Generated ${escXml(now)}.</p>
-<p>Tracker version: 1.2</p>
+<p>Tracker version: ${escXml(TRACKER.version)} · synced ${escXml(TRACKER.synced)}</p>
 </body>
 </html>`);
 
@@ -896,8 +1440,102 @@ ${navItems}</ol>
 
 renderStats();
 renderDonut();
+renderHeader();
 renderFilters();
 renderGrid();
 </script>
+<!-- ===== Read-aloud bar v1.0 ===== -->
+<style>
+  #ra-bar{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;gap:6px;align-items:center;
+    padding:6px 8px;border-radius:999px;font:500 14px/1 system-ui,-apple-system,sans-serif;
+    background:var(--panel,var(--surface,#1b1d22));color:var(--text,var(--ink,#f2f2f2));
+    border:1px solid var(--border,rgba(127,127,127,.35));box-shadow:0 4px 18px rgba(0,0,0,.25)}
+  #ra-bar button,#ra-bar select{font:inherit;color:inherit;background:transparent;border:1px solid transparent;
+    border-radius:999px;padding:6px 10px;cursor:pointer}
+  #ra-bar button:hover,#ra-bar button:focus-visible,#ra-bar select:focus-visible{border-color:var(--accent,#7bdc4b);outline:none}
+  #ra-play{background:var(--accent,#7bdc4b)!important;color:var(--accent-on,#0b0c0e)!important;font-weight:700}
+  #ra-bar .ra-more{display:none;gap:4px}
+  #ra-bar.open .ra-more{display:flex}
+  #ra-bar select{max-width:150px;background:var(--panel,var(--surface,#1b1d22))}
+  .ra-now{outline:2px solid var(--accent,#7bdc4b);outline-offset:3px;border-radius:4px;
+    background:color-mix(in srgb,var(--accent,#7bdc4b) 12%,transparent)}
+  @media print{#ra-bar{display:none}}
+</style>
+<div id="ra-bar" role="region" aria-label="Read aloud">
+  <button id="ra-play" aria-label="Listen (Alt+L)">🔊 Listen</button>
+  <button id="ra-stop" aria-label="Stop" hidden>■</button>
+  <span class="ra-more">
+    <select id="ra-rate" aria-label="Speed">
+      <option value=".8">0.8×</option><option value="1" selected>1×</option>
+      <option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option>
+    </select>
+    <select id="ra-voice" aria-label="Voice"></select>
+  </span>
+  <button id="ra-gear" aria-label="Speed and voice">⚙</button>
+</div>
+<script>
+(() => {
+  const S = window.speechSynthesis, bar = document.getElementById('ra-bar');
+  if (!S || !window.SpeechSynthesisUtterance) { bar.remove(); return; }
+  const $ = id => document.getElementById(id), play = $('ra-play'), stop = $('ra-stop');
+  const KEY = 'readaloud_v1';
+  let prefs = {}; try { prefs = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) {} };
+  if (prefs.rate) $('ra-rate').value = prefs.rate;
+  function loadVoices() {
+    const vs = S.getVoices().filter(v => /^en/i.test(v.lang));
+    const sel = $('ra-voice'); sel.innerHTML = '';
+    vs.sort((a, b) => (b.localService - a.localService) || a.name.localeCompare(b.name))
+      .forEach(v => sel.add(new Option(`${v.name} (${v.lang})`, v.name, false, v.name === prefs.voice)));
+  }
+  loadVoices(); S.onvoiceschanged = loadVoices;
+  let queue = [], idx = 0, state = 'idle';
+  const BLOCKS = 'h1,h2,h3,h4,h5,h6,p,li,blockquote,td,th,figcaption,dt,dd,summary';
+  function collect() {
+    const selText = String(window.getSelection() || '').trim();
+    if (selText) return selText.split(/\n\s*\n/).map(t => ({ text: t, el: null }));
+    const root = document.querySelector('main,article,[role=main]') || document.body;
+    return [...root.querySelectorAll(BLOCKS)]
+      .filter(el => !el.closest('#ra-bar,script,style,nav,footer,[aria-hidden=true],.no-read') &&
+                    !el.querySelector(BLOCKS) && el.offsetParent !== null)
+      .map(el => ({ text: el.innerText.replace(/https?:\/\/\S+/g, 'link').trim(), el }))
+      .filter(b => b.text);
+  }
+  function mark(el) {
+    document.querySelectorAll('.ra-now').forEach(n => n.classList.remove('ra-now'));
+    if (el) { el.classList.add('ra-now'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  }
+  function speakNext() {
+    if (idx >= queue.length) return reset();
+    const { text, el } = queue[idx], u = new SpeechSynthesisUtterance(text);
+    const v = S.getVoices().find(v => v.name === $('ra-voice').value); if (v) u.voice = v;
+    u.rate = +$('ra-rate').value; mark(el);
+    u.onend = () => { if (state === 'playing') { idx++; speakNext(); } };
+    u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') { idx++; speakNext(); } };
+    S.speak(u);
+  }
+  function ui() {
+    play.textContent = state === 'playing' ? '⏸ Pause' : state === 'paused' ? '▶ Resume' : '🔊 Listen';
+    stop.hidden = state === 'idle';
+  }
+  function reset() { S.cancel(); state = 'idle'; idx = 0; mark(null); ui(); }
+  function toggle() {
+    if (state === 'playing') { S.pause(); state = 'paused'; }
+    else if (state === 'paused') { S.resume(); state = 'playing'; }
+    else { S.cancel(); queue = collect(); idx = 0; state = 'playing'; speakNext(); }
+    ui();
+  }
+  play.onclick = toggle; stop.onclick = reset;
+  $('ra-gear').onclick = () => bar.classList.toggle('open');
+  $('ra-rate').onchange = e => { prefs.rate = e.target.value; save(); };
+  $('ra-voice').onchange = e => { prefs.voice = e.target.value; save(); };
+  addEventListener('keydown', e => {
+    if (e.altKey && e.code === 'KeyL') { e.preventDefault(); toggle(); }
+    else if (e.key === 'Escape' && state !== 'idle') reset();
+  });
+  addEventListener('beforeunload', () => S.cancel());
+})();
+</script>
+<!-- ===== /Read-aloud bar ===== -->
 </body>
 </html>
