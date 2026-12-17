@@ -158,6 +158,16 @@ check("Read-aloud: Listen bar themed, tables skipped, MP3 briefing present", bar
 check("Markup balance (<div> vs </div>)", HTML.count("<div") == HTML.count("</div>"),
       f"{HTML.count('<div')} / {HTML.count('</div>')}")
 
+# 11. Matokipedo footer (required on every Ed document)
+MK = "Live infrastructure monitoring by"
+mk_html = "MATOKIPEDO FOOTER" in HTML and MK in HTML and "#D4A93A" in HTML
+mk_md = MK in MD and "Matokipedo" in MD and "assets/matokipedo-logo.png" in MD
+mk_xlsx = any(MK in str(c.value) for c in wb["Read Me"]["A"] if c.value) and all(
+    "Matokipedo" in (ws.oddFooter.center.text or "") for ws in wb)
+mk_logo = (ROOT / "assets" / "matokipedo-logo.png").exists()
+check("Matokipedo footer on dashboard, summary, Excel (+ logo asset)", mk_html and mk_md and mk_xlsx and mk_logo,
+      f"html={mk_html} summary={mk_md} xlsx={mk_xlsx} logo={mk_logo}")
+
 width = max(len(n) for _, n, _ in results)
 for ok, name, detail in results:
     print(f"{'PASS' if ok else 'FAIL'}  {name.ljust(width)}  {detail}")

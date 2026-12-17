@@ -55,6 +55,33 @@ def put_rows(ws, rows, start=6):
             ws.cell(row=r, column=c, value=v).alignment = WRAP
 
 
+MK_TEXT = "Live infrastructure monitoring by Matokipedo"
+MK_LOGO = ROOT / "assets" / "matokipedo-logo.png"
+
+
+def add_matokipedo_footer(wb, readme, row):
+    """Matokipedo footer (required on every Ed document): logo + text on a dark
+    band at the end of Read Me, and the same line in every sheet's print footer."""
+    from openpyxl.cell.rich_text import CellRichText, TextBlock
+    from openpyxl.cell.text import InlineFont
+    dark = PatternFill("solid", start_color="16171C", end_color="16171C")
+    readme.row_dimensions[row].height = 36
+    cell = readme.cell(row=row, column=1)
+    cell.value = CellRichText(
+        TextBlock(InlineFont(color="9A9CA5", sz=13), "            Live infrastructure monitoring by "),
+        TextBlock(InlineFont(color="D4A93A", sz=13, b=True), "Matokipedo"))
+    cell.fill = dark
+    cell.alignment = Alignment(vertical="center")
+    if MK_LOGO.exists():
+        from openpyxl.drawing.image import Image as XLImage
+        img = XLImage(str(MK_LOGO))
+        img.width = img.height = 40
+        readme.add_image(img, f"A{row}")
+    for ws in wb.worksheets:
+        ws.oddFooter.center.text = 'Live infrastructure monitoring by &"-,Bold"Matokipedo'
+        ws.oddFooter.center.color = "9A9CA5"
+
+
 def main():
     t = DATA["tracker"]
     projects = DATA["projects"]
@@ -208,6 +235,7 @@ def main():
         hq.cell(row=i, column=2, value=line).alignment = WRAP
         hq.merge_cells(start_row=i, start_column=2, end_row=i, end_column=3)
 
+    add_matokipedo_footer(wb, rm, 3 + len(lines) + 1)
     wb.save(OUT)
     print(f"wrote {OUT.name}: {len(projects)} groups, {len(rows)} tasks")
 

@@ -52,3 +52,7 @@ Two groups carry a caution flag. Neither is a verdict; both are reasons to ask b
 - **Not sure of:** whether the Serenity call, the Botswana kit collection, the tax clearance or the director reappointment happened off the group; and what Bissau's 11/11 message was for.
 
 **Confidence summary:** 31 task ratings: 18 Virtually Certain, 9 Highly Confident, 4 Moderately Confident, none Speculative or lower.
+
+---
+
+<p align="center"><img src="assets/matokipedo-logo.png" alt="Matokipedo" width="40" height="40"><br>Live infrastructure monitoring by <b>Matokipedo</b></p>
